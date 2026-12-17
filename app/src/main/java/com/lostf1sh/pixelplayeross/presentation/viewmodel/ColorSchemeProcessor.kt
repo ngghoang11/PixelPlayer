@@ -152,7 +152,7 @@ class ColorSchemeProcessor @Inject constructor(
                     generateColorSchemeFromSeed(seedColor = seed, paletteStyle = paletteStyle)
                 }
             } finally {
-                bitmap.recycle()
+                // bitmap.recycle()
             }
 
             suspend fun cacheScheme(): ColorSchemePair {

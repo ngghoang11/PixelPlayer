@@ -51,7 +51,7 @@ class CoilBitmapLoader(private val context: Context, private val scope: Coroutin
                 val drawable = result.drawable
                 
                 if (drawable != null) {
-                    val bitmap = drawable.toBitmap()
+                    val raw = drawable.toBitmap(); if (raw.isRecycled) throw IllegalStateException("Recycled bitmap"); val copy: Bitmap? = raw.copy(Bitmap.Config.ARGB_8888, false); val bitmap = if (copy != null && !copy.isRecycled) copy else raw
                     future.set(bitmap)
                 } else {
                     future.setException(IllegalStateException("Coil returned null drawable for data: $data"))
