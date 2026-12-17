@@ -136,10 +136,7 @@ jobs:
           name: PixelPlayer-phone-nightly-${{ needs.changes.outputs.short-sha }}
           path: |
             app/build/outputs/apk/release/app-arm64-v8a-release.apk
-            app/build/outputs/apk/release/app-armeabi-v7a-release.apk
           if-no-files-found: error
-          compression-level: 0
-          retention-days: 14
 
       # Kept as its own artifact so the APK download stays small, and longer than
       # the APKs because installed nightlies keep crashing after those expire.
