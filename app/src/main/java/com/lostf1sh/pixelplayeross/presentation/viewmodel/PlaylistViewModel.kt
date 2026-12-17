@@ -420,7 +420,7 @@ class PlaylistViewModel @Inject constructor(
                     targetBitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
                 }
 
-                if (originalBitmap != targetBitmap) originalBitmap.recycle()
+                if (originalBitmap != targetBitmap) originalBitmap.let {}
 
                 file.absolutePath
             } catch (e: Exception) {

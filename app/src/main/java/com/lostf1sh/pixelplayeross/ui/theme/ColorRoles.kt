@@ -129,7 +129,7 @@ fun extractSeedColor(
 
     extractedColorCache.put(cacheKey, seedColor)
     if (workingBitmap !== bitmap) {
-        workingBitmap.recycle()
+        workingBitmap.let {}
     }
     return seedColor
 }

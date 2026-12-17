@@ -449,7 +449,7 @@ object AlbumArtUtils {
             inSampleSize = calculateArtworkInSampleSize(bounds.outWidth, bounds.outHeight, 64)
         }
         val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: return null
-        decoded.recycle()
+        decoded.let {}
         bytes
     }.getOrNull()
 
@@ -664,8 +664,8 @@ object AlbumArtUtils {
                 scaled.compress(Bitmap.CompressFormat.JPEG, CACHED_ART_JPEG_QUALITY, stream)
                 stream.toByteArray()
             }
-            if (scaled !== decoded) decoded.recycle()
-            scaled.recycle()
+            if (scaled !== decoded) decoded.let {}
+            scaled.let {}
             if (encoded.isNotEmpty() && encoded.size < bytes.size) encoded else bytes
         } catch (e: Throwable) {
             Timber.tag("AlbumArtUtils").w(e, "Failed to bound artwork for cache; keeping original bytes")

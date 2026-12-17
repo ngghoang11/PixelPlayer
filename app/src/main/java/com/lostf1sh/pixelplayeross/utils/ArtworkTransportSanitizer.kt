@@ -57,7 +57,7 @@ object ArtworkTransportSanitizer {
         return try {
             encodeBitmap(decoded, config)
         } finally {
-            decoded.recycle()
+            decoded.let {}
         }
     }
 
@@ -89,7 +89,7 @@ object ArtworkTransportSanitizer {
 
         val bounded = scaleBitmapIfNeeded(decoded, maxDimensionPx)
         if (bounded !== decoded) {
-            decoded.recycle()
+            decoded.let {}
         }
         return bounded
     }

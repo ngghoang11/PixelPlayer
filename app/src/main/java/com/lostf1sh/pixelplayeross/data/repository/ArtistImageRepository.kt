@@ -325,9 +325,9 @@ class ArtistImageRepository @Inject constructor(
                     internalPath
                 } finally {
                     if (scaledBitmap !== bitmap) {
-                        bitmap.recycle()
+                        bitmap.let {}
                     }
-                    scaledBitmap.recycle()
+                    scaledBitmap.let {}
                 }
             } catch (e: Exception) {
                 Timber.tag(TAG)
